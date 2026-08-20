@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI_HELPDESK // CYBERPUNK WORKSTATION</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<!-- CRT / scanline overlays -->
+<div class="crt-overlay"></div>
+<div class="scanlines"></div>
+<div class="glow-vignette"></div>
+
+<!-- ============ TOP HUD ============ -->
+<header class="hud-top">
+  <div class="hud-brand">
+    <span class="brand-glitch" data-text="AI_HELPDESK">AI_HELPDESK</span>
+    <span class="brand-sub">// CYBERPUNK WORKSTATION // v1.0</span>
+  </div>
+  <div class="hud-metrics">
+    <div class="hud-chip"><span class="led led-green"></span>SYS:ONLINE</div>
+    <div class="hud-chip"><span class="led led-cyan"></span>AGENTS:5</div>
+    <div class="hud-chip"><span class="led led-amber"></span>ALERTS:<b id="hud-alerts">0</b></div>
+    <div class="hud-chip"><span class="led led-magenta"></span>MCP:<b id="hud-mcp">0</b> LINK</div>
+    <div class="hud-chip" id="hud-mode"><span class="led led-amber"></span>MODE:DEMO</div>
+    <div class="hud-chip clock" id="hud-clock">--:--:--</div>
+  </div>
+</header>
+
+<!-- ============ LAYOUT ============ -->
+<div class="layout">
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="side-sec-label">// MODULES</div>
+    <a class="nav-item active" data-view="overview" href="#overview">
+      <span class="nav-ico">◉</span><span>总览 CORE</span>
+    </a>
+    <a class="nav-item" data-view="tickets" href="#tickets">
+      <span class="nav-ico">▤</span><span>工单 TICKETS</span><span class="nav-badge" id="nav-ticket-badge">0</span>
+    </a>
+    <a class="nav-item" data-view="console" href="#console">
+      <span class="nav-ico">◈</span><span>主脑 CONSOLE</span>
+    </a>
+    <a class="nav-item" data-view="knowledge" href="#knowledge">
+      <span class="nav-ico">⌘</span><span>知识库 KNOWLEDGE</span>
+    </a>
+    <a class="nav-item" data-view="automation" href="#automation">
+      <span class="nav-ico">⚡</span><span>自动化 AUTOMATION</span>
+    </a>
+    <a class="nav-item" data-view="sentinel" href="#sentinel">
+      <span class="nav-ico">✹</span><span>监控 SENTINEL</span><span class="nav-badge warn" id="nav-alert-badge">0</span>
+    </a>
+    <a class="nav-item" data-view="workforce" href="#workforce">
+      <span class="nav-ico">⛁</span><span>工作流 WORKFORCE</span>
+    </a>
+    <a class="nav-item" data-view="mcp" href="#mcp">
+      <span class="nav-ico">⇄</span><span>工具 MCP LINK</span>
+    </a>
+    <a class="nav-item" data-view="report" href="#report">
+      <span class="nav-ico">▤▥</span><span>报告 REPORT</span>
+    </a>
+    <a class="nav-item" data-view="settings" href="#settings">
+      <span class="nav-ico">⚙</span><span>设置 SETTINGS</span>
+    </a>
+    <div class="side-footer">
+      <div class="side-sec-label">// OPERATOR</div>
+      <div class="operator-card">
+        <div class="op-avatar">NX</div>
+        <div><div class="op-name">NEXUS-7</div><div class="op-role">HELPDESK ENGINEER</div></div>
+      </div>
+      <div class="side-sec-label">// LINK STATUS</div>
+      <div id="side-link-status" class="link-status">SCANNING…</div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main" id="main">
+    <section class="view" id="view-overview"></section>
+    <section class="view" id="view-tickets"></section>
+    <section class="view" id="view-console"></section>
+    <section class="view" id="view-knowledge"></section>
+    <section class="view" id="view-automation"></section>
+    <section class="view" id="view-sentinel"></section>
+    <section class="view" id="view-workforce"></section>
+    <section class="view" id="view-mcp"></section>
+    <section class="view" id="view-report"></section>
+    <section class="view" id="view-settings"></section>
+  </main>
+</div>
+
+<!-- TICKET DETAIL DRAWER -->
+<div class="drawer-mask" id="drawer-mask"></div>
+<aside class="drawer" id="drawer"></aside>
+
+<!-- TOASTS -->
+<div class="toasts" id="toasts"></div>
+
+<!-- TERMINAL BOOT SCREEN -->
+<div class="boot" id="boot">
+  <pre class="boot-art">
+  █████╗ ██╗    ██╗    ██╗  ██╗███████╗██╗     ██████╗ ███████╗███████╗██╗  ██╗
+ ██╔══██╗██║    ██║    ██║  ██║██╔════╝██║     ██╔══██╗██╔════╝██╔════╝██║ ██╔╝
+ ███████║██║ █╗ ██║    ███████║█████╗  ██║     ██║  ██║█████╗  █████╗  █████╔╝
+ ██╔══██║██║███╗██║    ██╔══██║██╔══╝  ██║     ██║  ██║██╔══╝  ██╔══╝  ██╔═██╗
+ ██║  ██║╚███╔███╔╝    ██║  ██║███████╗███████╗██████╔╝███████╗███████╗██║  ██╗
+ ╚═╝  ╚═╝ ╚══╝╚══╝     ╚═╝  ╚═╝╚══════╝╚══════╝╚═════╝ ╚══════╝╚══════╝╚═╝  ╚═╝
+  </pre>
+  <div class="boot-line">> INITIALIZING NEURAL CORE ................ <span class="ok">OK</span></div>
+  <div class="boot-line">> MOUNTING TICKET STREAM ................. <span class="ok">OK</span></div>
+  <div class="boot-line">> LOADING KNOWLEDGE MATRIX .............. <span class="ok">OK</span></div>
+  <div class="boot-line">> CALIBRATING AGENT WORKFORCE ............ <span class="ok">OK</span></div>
+  <div class="boot-line">> ESTABLISHING MCP LINK ................. <span class="ok">OK</span></div>
+  <div class="boot-line">> DECRYPTING SYSTEM PROMPT .............. <span class="ok">OK</span></div>
+  <div class="boot-line blink">> AWAITING OPERATOR INPUT_</div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
