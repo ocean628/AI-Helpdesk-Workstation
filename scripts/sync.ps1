@@ -87,11 +87,19 @@ if ($Tag) {
 # ---------- 7. 推送 ----------
 git push origin HEAD
 if ($LASTEXITCODE -eq 0) {
+  Write-Host "[OK] 已同步到 Gitee ✔" -ForegroundColor Green
+} else {
+  Write-Host "[ERR] 推送 Gitee 失败。可能原因:" -ForegroundColor Red
+  Write-Host "      1. 还没创建 Gitee 仓库或 remote 未配置: git remote add origin https://gitee.com/你的用户名/AI-Helpdesk-Workstation.git"
+  Write-Host "      2. 需要登录（会提示输入 Gitee 账号密码）"
+}
+# 额外推送到 GitHub（SSH-over-443，网络好时生效）
+Write-Host "[..] 推送 GitHub (SSH)..."
+git push github HEAD 2>$null
+if ($LASTEXITCODE -eq 0) {
   Write-Host "[OK] 已同步到 GitHub ✔" -ForegroundColor Green
 } else {
-  Write-Host "[ERR] 推送失败。可能原因:" -ForegroundColor Red
-  Write-Host "      1. 还没有关联远程仓库: git remote add origin https://github.com/你的用户名/仓库名.git"
-  Write-Host "      2. 需要登录/凭据（可安装 GitHub Desktop 或配置 token）"
-  Write-Host "      3. 首次推送: git push -u origin main"
+  Write-Host "[WARN] GitHub 推送未完成（网络/认证问题）。可稍后手动执行: git push github main" -ForegroundColor Yellow
 }
+
 
